@@ -36,6 +36,8 @@ type jenkinsMock struct {
 	result     string
 	// missingJob makes every job lookup a 404.
 	missingJob bool
+	// queueGone makes the queue item a 404, as Jenkins drops it a few minutes after the build started.
+	queueGone bool
 	// requests records "METHOD /path" of every request seen.
 	requests []string
 }
@@ -106,6 +108,10 @@ func (m *jenkinsMock) serve(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusCreated)
 
 	case path == "/queue/item/20/api/json":
+		if m.queueGone {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
 		writeJson(map[string]any{
 			"id":         20,
 			"executable": map[string]any{"number": m.executable, "url": m.server.URL + "/job/my-job/9/"},
@@ -330,6 +336,24 @@ func TestJobRunStatus(t *testing.T) {
 		assert.Equal(t, "- Job ended with result 'FAILURE' ⚠️", (*result.Messages)[0].Message)
 	})
 
+	t.Run("polls the build once the queue item is gone", func(t *testing.T) {
+		m := newJenkinsMock(t)
+		m.set(func(m *jenkinsMock) { m.executable = 9; m.building = true; m.queueGone = true })
+		state := JobRunActionState{JobName: "my-job", QueueId: 20, RunId: 9, WaitForCompletion: true, TimeoutOffset: farFuture}
+		action := newAction(m)
+
+		result, err := action.Status(context.Background(), &state)
+		require.NoError(t, err)
+		assert.False(t, result.Completed)
+
+		m.set(func(m *jenkinsMock) { m.building = false; m.result = gojenkins.STATUS_SUCCESS })
+		result, err = action.Status(context.Background(), &state)
+		require.NoError(t, err)
+		assert.True(t, result.Completed)
+		assert.Nil(t, result.Error)
+		assert.False(t, m.saw("GET /queue/item/20"))
+	})
+
 	t.Run("fails when the queue item cannot be fetched", func(t *testing.T) {
 		action := &jobRunAction{jenkins: gojenkins.CreateJenkins(nil, "http://127.0.0.1:1", "user", "token")}
 		state := JobRunActionState{JobName: "my-job", QueueId: 20}
@@ -387,6 +411,17 @@ func TestJobRunStop(t *testing.T) {
 		require.NoError(t, err)
 		assert.Equal(t, "- Job stopped. 🛑", (*result.Messages)[0].Message)
 		assert.True(t, m.saw("POST /job/my-job/9/stop"))
+	})
+
+	t.Run("stops a running build once the queue item is gone", func(t *testing.T) {
+		m := newJenkinsMock(t)
+		m.set(func(m *jenkinsMock) { m.executable = 9; m.building = true; m.queueGone = true })
+		state := JobRunActionState{JobName: "my-job", QueueId: 20, RunId: 9}
+		result, err := newAction(m).Stop(context.Background(), &state)
+		require.NoError(t, err)
+		assert.Equal(t, "- Job stopped. 🛑", (*result.Messages)[0].Message)
+		assert.True(t, m.saw("POST /job/my-job/9/stop"))
+		assert.False(t, m.saw("GET /queue/item/20"))
 	})
 
 	t.Run("fails when the queue item cannot be fetched", func(t *testing.T) {
