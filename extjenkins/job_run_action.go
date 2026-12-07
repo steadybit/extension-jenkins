@@ -195,15 +195,18 @@ func (l *jobRunAction) Start(ctx context.Context, state *JobRunActionState) (*ac
 }
 
 func (l *jobRunAction) Status(ctx context.Context, state *JobRunActionState) (*action_kit_api.StatusResult, error) {
-	task, err := l.jenkins.GetQueueItem(ctx, state.QueueId)
-	if err != nil {
-		return nil, extension_kit.ToError("Failed to fetch task.", err)
-	}
-
+	// Jenkins drops the queue item a few minutes after the build started, so it is only read until the build number
+	// is known, the build is polled directly afterwards.
 	justStarted := false
-	if state.RunId == 0 && task.Raw.Executable.Number != 0 {
-		state.RunId = task.Raw.Executable.Number
-		justStarted = true
+	if state.RunId == 0 {
+		task, err := l.jenkins.GetQueueItem(ctx, state.QueueId)
+		if err != nil {
+			return nil, extension_kit.ToError("Failed to fetch task.", err)
+		}
+		if task.Raw.Executable.Number != 0 {
+			state.RunId = task.Raw.Executable.Number
+			justStarted = true
+		}
 	}
 
 	if state.RunId != 0 {
@@ -218,7 +221,7 @@ func (l *jobRunAction) Status(ctx context.Context, state *JobRunActionState) (*a
 
 		if justStarted {
 			if !state.WaitForCompletion {
-				log.Info().Int64("runId", task.Raw.Executable.Number).Msg("Job started, action will not waiting for completion.")
+				log.Info().Int64("runId", state.RunId).Msg("Job started, action will not waiting for completion.")
 				state.DontStop = true
 				return &action_kit_api.StatusResult{
 					Completed: true,
@@ -230,7 +233,7 @@ func (l *jobRunAction) Status(ctx context.Context, state *JobRunActionState) (*a
 					},
 				}, nil
 			} else {
-				log.Info().Int64("runId", task.Raw.Executable.Number).Msg("Job started.")
+				log.Info().Int64("runId", state.RunId).Msg("Job started.")
 				return &action_kit_api.StatusResult{
 					Completed: false,
 					Messages: &[]action_kit_api.Message{
@@ -292,25 +295,30 @@ func (l *jobRunAction) Stop(ctx context.Context, state *JobRunActionState) (*act
 		return nil, nil
 	}
 
-	task, err := l.jenkins.GetQueueItem(ctx, state.QueueId)
-	if err != nil {
-		return nil, extension_kit.ToError("Failed to fetch task.", err)
-	}
-	canceled, err := task.Cancel(ctx)
-	if err != nil {
-		return nil, extension_kit.ToError("Failed to cancel the task.", err)
-	}
-	if canceled {
-		log.Info().Msg("Task canceled.")
+	// Once the build started, the queue item may be gone already, so it is only read while the build number is unknown.
+	runId := state.RunId
+	if runId == 0 {
+		task, err := l.jenkins.GetQueueItem(ctx, state.QueueId)
+		if err != nil {
+			return nil, extension_kit.ToError("Failed to fetch task.", err)
+		}
+		canceled, err := task.Cancel(ctx)
+		if err != nil {
+			return nil, extension_kit.ToError("Failed to cancel the task.", err)
+		}
+		if canceled {
+			log.Info().Msg("Task canceled.")
+		}
+		runId = task.Raw.Executable.Number
 	}
 
 	var messages []action_kit_api.Message
-	if task.Raw.Executable.Number != 0 {
+	if runId != 0 {
 		job, err := l.jenkins.GetJob(ctx, state.JobName, state.ParentIds...)
 		if err != nil {
 			return nil, extension_kit.ToError("Failed to find job.", err)
 		}
-		build, err := job.GetBuild(ctx, task.Raw.Executable.Number)
+		build, err := job.GetBuild(ctx, runId)
 		if err != nil {
 			return nil, extension_kit.ToError("Failed to fetch build.", err)
 		}
