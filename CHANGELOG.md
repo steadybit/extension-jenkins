@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: checks on long-running builds no longer end with an error; a started build is polled directly
+
 ## v1.0.31
 
 - chore(deps): bump github.com/KimMachineGun/automemlimit
