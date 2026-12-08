@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## v1.0.32
 
+- chore(deps): bump alpine from 3.24 to 3.25
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: poll the jenkins build directly once it started
+- chore: stop passing the unused token to ghcr-cleanup (#61)
 - fix: checks on long-running builds no longer end with an error; a started build is polled directly
 
 ## v1.0.31
