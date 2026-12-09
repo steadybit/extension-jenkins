@@ -55,7 +55,7 @@ func (l *jobRunAction) NewEmptyState() JobRunActionState {
 func (l *jobRunAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.run", TargetTypeJob),
-		Label:       "Run Jenkins Job",
+		Label:       "Run Jenkins job",
 		Description: "Starts a Jenkins job.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(TargetIconJob),
@@ -63,7 +63,7 @@ func (l *jobRunAction) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeJob,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "job name",
+					Label: "Job name",
 					Query: "jenkins.job.name=\"\"",
 				},
 			}),
@@ -75,15 +75,15 @@ func (l *jobRunAction) Describe() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
-				Label:        "Estimated Duration",
-				Description:  new("If `Wait for Completion` is checked, the step will run as long as needed. You can set this estimation to size the step in the experiment editor for a better understanding of the time schedule."),
+				Label:        "Estimated duration",
+				Description:  new("If `Wait for completion` is checked, the step will run as long as needed. You can set this estimation to size the step in the experiment editor for a better understanding of the time schedule."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "waitForCompletion",
-				Label:        "Wait for Completion",
+				Label:        "Wait for completion",
 				Description:  new("If enabled, the action will wait for the job to complete before returning. If disabled, the action will return immediately after starting the job."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),

@@ -44,7 +44,7 @@ func (d *jobDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 		Version: extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:    new(TargetIconJob),
 
-		Label: discovery_kit_api.PluralLabel{One: "Jenkins Job", Other: "Jenkins Jobs"},
+		Label: discovery_kit_api.PluralLabel{One: "Jenkins job", Other: "Jenkins jobs"},
 
 		Category: new("Jenkins"),
 
@@ -88,8 +88,8 @@ func (d *jobDiscovery) DescribeAttributes() []discovery_kit_api.AttributeDescrip
 		{
 			Attribute: "jenkins.job.url",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Job url",
-				Other: "Job urls",
+				One:   "Job URL",
+				Other: "Job URLs",
 			},
 		},
 	}
