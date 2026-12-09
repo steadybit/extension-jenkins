@@ -246,7 +246,7 @@ func TestJobRunStart(t *testing.T) {
 
 		_, err := action.Start(context.Background(), &state)
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "Failed to find job.")
+		assert.Contains(t, err.Error(), "Failed to find job")
 	})
 
 	t.Run("fails when jenkins is unreachable while queueing", func(t *testing.T) {
@@ -279,7 +279,7 @@ func TestJobRunStatus(t *testing.T) {
 		require.NoError(t, err)
 		assert.True(t, result.Completed)
 		require.NotNil(t, result.Error)
-		assert.Equal(t, "Timed out waiting for job to start.", result.Error.Title)
+		assert.Equal(t, "Timed out waiting for job to start", result.Error.Title)
 		assert.Equal(t, action_kit_api.Errored, *result.Error.Status)
 	})
 
@@ -359,7 +359,7 @@ func TestJobRunStatus(t *testing.T) {
 		state := JobRunActionState{JobName: "my-job", QueueId: 20}
 		_, err := action.Status(context.Background(), &state)
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "Failed to fetch task.")
+		assert.Contains(t, err.Error(), "Failed to fetch task")
 	})
 
 	t.Run("fails when the job vanished", func(t *testing.T) {
@@ -368,7 +368,7 @@ func TestJobRunStatus(t *testing.T) {
 		state := JobRunActionState{JobName: "my-job", QueueId: 20}
 		_, err := newAction(m).Status(context.Background(), &state)
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "Failed to find job.")
+		assert.Contains(t, err.Error(), "Failed to find job")
 	})
 
 	t.Run("fails when the build cannot be fetched", func(t *testing.T) {
@@ -378,7 +378,7 @@ func TestJobRunStatus(t *testing.T) {
 		state := JobRunActionState{JobName: "my-job", QueueId: 20, RunId: 7}
 		_, err := newAction(m).Status(context.Background(), &state)
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "Failed to fetch build.")
+		assert.Contains(t, err.Error(), "Failed to fetch build")
 	})
 }
 
@@ -428,7 +428,7 @@ func TestJobRunStop(t *testing.T) {
 		action := &jobRunAction{jenkins: gojenkins.CreateJenkins(nil, "http://127.0.0.1:1", "user", "token")}
 		_, err := action.Stop(context.Background(), &JobRunActionState{JobName: "my-job", QueueId: 20})
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "Failed to fetch task.")
+		assert.Contains(t, err.Error(), "Failed to fetch task")
 	})
 
 	t.Run("fails when the job vanished", func(t *testing.T) {
@@ -436,7 +436,7 @@ func TestJobRunStop(t *testing.T) {
 		m.set(func(m *jenkinsMock) { m.executable = 9; m.missingJob = true })
 		_, err := newAction(m).Stop(context.Background(), &JobRunActionState{JobName: "my-job", QueueId: 20})
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "Failed to find job.")
+		assert.Contains(t, err.Error(), "Failed to find job")
 	})
 }
 

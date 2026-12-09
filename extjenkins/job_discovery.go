@@ -98,7 +98,7 @@ func (d *jobDiscovery) DescribeAttributes() []discovery_kit_api.AttributeDescrip
 func (d *jobDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit_api.Target, error) {
 	jobs, err := getAllJobsRecursive(ctx, d.jenkins)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to fetch jobs.", err)
+		return nil, extension_kit.ToError("Failed to fetch jobs", err)
 	}
 
 	targets := make([]discovery_kit_api.Target, len(jobs))
