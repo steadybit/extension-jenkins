@@ -55,7 +55,7 @@ func (l *jobRunAction) NewEmptyState() JobRunActionState {
 func (l *jobRunAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.run", TargetTypeJob),
-		Label:       "Run Jenkins Job",
+		Label:       "Run Jenkins job",
 		Description: "Starts a Jenkins job.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(TargetIconJob),
@@ -63,7 +63,7 @@ func (l *jobRunAction) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeJob,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "job name",
+					Label: "Job name",
 					Query: "jenkins.job.name=\"\"",
 				},
 			}),
@@ -75,15 +75,15 @@ func (l *jobRunAction) Describe() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
-				Label:        "Estimated Duration",
-				Description:  new("If `Wait for Completion` is checked, the step will run as long as needed. You can set this estimation to size the step in the experiment editor for a better understanding of the time schedule."),
+				Label:        "Estimated duration",
+				Description:  new("If `Wait for completion` is checked, the step will run as long as needed. You can set this estimation to size the step in the experiment editor for a better understanding of the time schedule."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "waitForCompletion",
-				Label:        "Wait for Completion",
+				Label:        "Wait for completion",
 				Description:  new("If enabled, the action will wait for the job to complete before returning. If disabled, the action will return immediately after starting the job."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
@@ -173,12 +173,12 @@ func (l *jobRunAction) Start(ctx context.Context, state *JobRunActionState) (*ac
 
 	job, err := l.jenkins.GetJob(ctx, state.JobName, state.ParentIds...)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to find job.", err)
+		return nil, extension_kit.ToError("Failed to find job", err)
 	}
 
 	queueId, err := job.InvokeSimple(ctx, state.Parameters)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to queue job.", err)
+		return nil, extension_kit.ToError("Failed to queue job", err)
 	}
 	log.Info().Int64("queueId", queueId).Msg("Job queued successfully.")
 	state.QueueId = queueId
@@ -201,7 +201,7 @@ func (l *jobRunAction) Status(ctx context.Context, state *JobRunActionState) (*a
 	if state.RunId == 0 {
 		task, err := l.jenkins.GetQueueItem(ctx, state.QueueId)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to fetch task.", err)
+			return nil, extension_kit.ToError("Failed to fetch task", err)
 		}
 		if task.Raw.Executable.Number != 0 {
 			state.RunId = task.Raw.Executable.Number
@@ -212,11 +212,11 @@ func (l *jobRunAction) Status(ctx context.Context, state *JobRunActionState) (*a
 	if state.RunId != 0 {
 		job, err := l.jenkins.GetJob(ctx, state.JobName, state.ParentIds...)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to find job.", err)
+			return nil, extension_kit.ToError("Failed to find job", err)
 		}
 		build, err := job.GetBuild(ctx, state.RunId)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to fetch build.", err)
+			return nil, extension_kit.ToError("Failed to fetch build", err)
 		}
 
 		if justStarted {
@@ -277,7 +277,7 @@ func (l *jobRunAction) Status(ctx context.Context, state *JobRunActionState) (*a
 			return new(action_kit_api.StatusResult{
 				Completed: true,
 				Error: new(action_kit_api.ActionKitError{
-					Title:  "Timed out waiting for job to start.",
+					Title:  "Timed out waiting for job to start",
 					Status: extutil.Ptr(action_kit_api.Errored),
 				}),
 			}), nil
@@ -300,11 +300,11 @@ func (l *jobRunAction) Stop(ctx context.Context, state *JobRunActionState) (*act
 	if runId == 0 {
 		task, err := l.jenkins.GetQueueItem(ctx, state.QueueId)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to fetch task.", err)
+			return nil, extension_kit.ToError("Failed to fetch task", err)
 		}
 		canceled, err := task.Cancel(ctx)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to cancel the task.", err)
+			return nil, extension_kit.ToError("Failed to cancel the task", err)
 		}
 		if canceled {
 			log.Info().Msg("Task canceled.")
@@ -316,15 +316,15 @@ func (l *jobRunAction) Stop(ctx context.Context, state *JobRunActionState) (*act
 	if runId != 0 {
 		job, err := l.jenkins.GetJob(ctx, state.JobName, state.ParentIds...)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to find job.", err)
+			return nil, extension_kit.ToError("Failed to find job", err)
 		}
 		build, err := job.GetBuild(ctx, runId)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to fetch build.", err)
+			return nil, extension_kit.ToError("Failed to fetch build", err)
 		}
 		stopped, err := build.Stop(ctx)
 		if err != nil {
-			return nil, extension_kit.ToError("Failed to stop build.", err)
+			return nil, extension_kit.ToError("Failed to stop build", err)
 		}
 		if stopped {
 			log.Info().Msg("Job stopped.")

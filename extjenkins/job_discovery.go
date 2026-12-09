@@ -44,7 +44,7 @@ func (d *jobDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 		Version: extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:    new(TargetIconJob),
 
-		Label: discovery_kit_api.PluralLabel{One: "Jenkins Job", Other: "Jenkins Jobs"},
+		Label: discovery_kit_api.PluralLabel{One: "Jenkins job", Other: "Jenkins jobs"},
 
 		Category: new("Jenkins"),
 
@@ -88,8 +88,8 @@ func (d *jobDiscovery) DescribeAttributes() []discovery_kit_api.AttributeDescrip
 		{
 			Attribute: "jenkins.job.url",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Job url",
-				Other: "Job urls",
+				One:   "Job URL",
+				Other: "Job URLs",
 			},
 		},
 	}
@@ -98,7 +98,7 @@ func (d *jobDiscovery) DescribeAttributes() []discovery_kit_api.AttributeDescrip
 func (d *jobDiscovery) DiscoverTargets(ctx context.Context) ([]discovery_kit_api.Target, error) {
 	jobs, err := getAllJobsRecursive(ctx, d.jenkins)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to fetch jobs.", err)
+		return nil, extension_kit.ToError("Failed to fetch jobs", err)
 	}
 
 	targets := make([]discovery_kit_api.Target, len(jobs))

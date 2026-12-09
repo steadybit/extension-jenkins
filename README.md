@@ -71,7 +71,7 @@ helm upgrade steadybit-extension-jenkins \
     steadybit-extension-jenkins/steadybit-extension-jenkins
 ```
 
-### Linux Package
+### Linux package
 
 Please use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
@@ -123,7 +123,7 @@ extraEnv:
     value: /etc/ssl/extra-certs:/etc/ssl/certs
 ```
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension
