@@ -3,7 +3,7 @@
 # Declare variables to be passed into your templates.
 
 jenkins:
-  # jenkins.baseUrl -- The Jenkins Base Url, like 'https://ci.jenkins.io'
+  # jenkins.baseUrl -- The Jenkins Base Url, like "https://ci.jenkins.io"
   baseUrl: null
   # jenkins.apiUser -- The Jenkins API User
   apiUser: null
