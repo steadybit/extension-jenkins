@@ -320,7 +320,7 @@ func TestJobRunStatus(t *testing.T) {
 		assert.True(t, result.Completed)
 		assert.Nil(t, result.Error)
 		assert.True(t, state.DontStop)
-		assert.Equal(t, "- Job ended with result 'SUCCESS' ✅", (*result.Messages)[0].Message)
+		assert.Equal(t, "- Job ended with result \"SUCCESS\" ✅", (*result.Messages)[0].Message)
 	})
 
 	t.Run("fails the action when the build failed", func(t *testing.T) {
@@ -333,7 +333,7 @@ func TestJobRunStatus(t *testing.T) {
 		require.NotNil(t, result.Error)
 		assert.Equal(t, action_kit_api.Failed, *result.Error.Status)
 		assert.Equal(t, "Job ended with result: FAILURE", result.Error.Title)
-		assert.Equal(t, "- Job ended with result 'FAILURE' ⚠️", (*result.Messages)[0].Message)
+		assert.Equal(t, "- Job ended with result \"FAILURE\" ⚠️", (*result.Messages)[0].Message)
 	})
 
 	t.Run("polls the build once the queue item is gone", func(t *testing.T) {

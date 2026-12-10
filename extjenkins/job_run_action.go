@@ -257,12 +257,12 @@ func (l *jobRunAction) Status(ctx context.Context, state *JobRunActionState) (*a
 					Title:  fmt.Sprintf("Job ended with result: %s", build.Raw.Result),
 				}
 				messages = append(messages, action_kit_api.Message{
-					Message: fmt.Sprintf("- Job ended with result '%s' ⚠️", build.Raw.Result),
+					Message: fmt.Sprintf("- Job ended with result \"%s\" ⚠️", build.Raw.Result),
 					Type:    new("JENKINS"),
 				})
 			} else {
 				messages = append(messages, action_kit_api.Message{
-					Message: fmt.Sprintf("- Job ended with result '%s' ✅", build.Raw.Result),
+					Message: fmt.Sprintf("- Job ended with result \"%s\" ✅", build.Raw.Result),
 					Type:    new("JENKINS"),
 				})
 			}

@@ -11,7 +11,7 @@ Learn about the capabilities of this extension in our [Reliability Hub](https://
 
 | Environment Variable                          | Helm value         | Meaning                                                                 | Required | Default |
 |-----------------------------------------------|--------------------|-------------------------------------------------------------------------|----------|---------|
-| STEADYBIT_EXTENSION_BASE_URL                  | `jenkins.baseUrl`  | The base URL of your Jenkins installation, like 'https://ci.jenkins.io' | yes      |         |
+| STEADYBIT_EXTENSION_BASE_URL                  | `jenkins.baseUrl`  | The base URL of your Jenkins installation, like "https://ci.jenkins.io" | yes      |         |
 | STEADYBIT_EXTENSION_API_USER                  | `jenkins.apiUser`  | The Jenkins API User                                                    | yes      |         |
 | STEADYBIT_EXTENSION_API_TOKEN                 | `jenkins.apiToken` | The Jenkins API Token                                                   | yes      |         |
 | STEADYBIT_EXTENSION_JOB_START_TIMEOUT_SECONDS |                    | Timeout for a job to start, otherwise an error is returned              | yes      | 60      |
@@ -73,7 +73,7 @@ helm upgrade steadybit-extension-jenkins \
 
 ### Linux package
 
-Please use
+Use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
 to install the extension on your Linux machine. The script will download the latest version of the extension and install
 it using the package manager.
@@ -82,7 +82,7 @@ After installing, configure the extension by editing `/etc/steadybit/extension-j
 
 ## Extension registration
 
-Make sure that the extension is registered with the agent. In most cases this is done automatically. Please refer to
+Make sure that the extension is registered with the agent. In most cases this is done automatically. See
 the [documentation](https://docs.steadybit.com/install-and-configure/install-agent/extension-registration) for more
 information about extension registration and how to verify.
 
