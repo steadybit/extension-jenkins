@@ -12,9 +12,8 @@
 - chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
 - chore(deps): update discovery_kit_sdk to v1.5.3
 - chore(deps): update discovery_kit_sdk to v1.6.0
-- chore: poll the jenkins build directly once it started
 - chore: stop passing the unused token to ghcr-cleanup (#61)
-- fix: checks on long-running builds no longer end with an error; a started build is polled directly
+- fix: "Run Jenkins job" no longer fails with "Failed to fetch task" on long-running builds, and such builds can be stopped again
 - fix: targets no longer disappear while the extension runs its first discovery after a restart. Until that discovery has finished, the extension tells the agent that it is not ready yet instead of reporting no targets, and the agent keeps the targets it already had. Needs [agent 2.5.1](https://changelog.steadybit.com/#agent-2.5.1) or later.
 
 ## v1.0.31
