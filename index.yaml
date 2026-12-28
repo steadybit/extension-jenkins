@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.0.35
+    created: "2026-12-28T15:58:03.635968986Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit jenkins extension Helm chart for Kubernetes.
+    digest: c8b4168cabb7efef31757b9f212316fa8ab7275d5242b380a59d7fc36419493e
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-jenkins
+    sources:
+    - https://github.com/steadybit/extension-jenkins
+    urls:
+    - https://github.com/steadybit/extension-jenkins/releases/download/steadybit-extension-jenkins-1.0.44/steadybit-extension-jenkins-1.0.44.tgz
+    version: 1.0.44
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.0.35
     created: "2026-12-28T06:15:17.437118083Z"
     dependencies:
     - name: extensionlib
@@ -1314,4 +1340,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-jenkins/releases/download/steadybit-extension-jenkins-0.0.1/steadybit-extension-jenkins-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-28T06:15:17.437349245Z"
+generated: "2026-12-28T15:58:03.636335577Z"
